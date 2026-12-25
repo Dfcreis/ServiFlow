@@ -8,17 +8,34 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/Cliente")
 @AllArgsConstructor
 public class Controller {
-    private final ClienteService service;
 
+    private final ClienteService service;
 
     @PostMapping
     public ResponseEntity<Cliente> salvar (@RequestBody Cliente cliente) {
        Cliente clienteSalvo = service.save(cliente);
         return ResponseEntity.status(HttpStatus.CREATED).body(cliente);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Cliente> buscarPorId (@PathVariable("id") String id) {
+        UUID idCliente = UUID.fromString(id);
+        Cliente clienteEncontrado = service.buscarPorId(idCliente);
+        return ResponseEntity.status(HttpStatus.OK).body(clienteEncontrado);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Cliente>> buscarTodosOrdenadamente() {
+
+        List<Cliente> clientes = service.buscarTodosOrdernadamente();
+        return ResponseEntity.status(HttpStatus.OK).body(clientes);
     }
 
 
