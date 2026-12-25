@@ -15,7 +15,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/Cliente")
 @AllArgsConstructor
-public class Controller {
+public class ClienteController {
 
     private final ClienteService service;
 
