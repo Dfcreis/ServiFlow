@@ -49,6 +49,14 @@ public class Controller {
         return ResponseEntity.status(HttpStatus.ACCEPTED).build();
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable("id") String id){
+        Cliente clienteEncontrado = service.buscarPorId(UUID.fromString(id));
+        service.deletar(clienteEncontrado);
+
+        return ResponseEntity.noContent().build();
+    }
+
 
 
 }

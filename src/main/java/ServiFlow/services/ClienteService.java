@@ -38,5 +38,9 @@ public class ClienteService {
        repository.save(clienteEncontrado);
     }
 
+    public void deletar(Cliente cliente) {
+        repository.delete(cliente);
+    }
+
 
 }
