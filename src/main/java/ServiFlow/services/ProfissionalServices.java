@@ -5,6 +5,7 @@ import ServiFlow.repository.ProfissionalRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -22,6 +23,11 @@ public class ProfissionalServices {
                 .orElseThrow(() -> new RuntimeException("Profissicional nao encontrado!"));
     }
 
+    public List<Profissional> buscarTodos() {
+        return repository.findAll();
+    }
+
+
     public void atualizar(UUID id, Profissional profissional) {
         Profissional encontrado = repository.findById(id)
                 .orElseThrow(()-> new RuntimeException("Proficional nao encontrado!"));
@@ -33,6 +39,10 @@ public class ProfissionalServices {
 
         repository.save(encontrado);
 
+    }
+
+    public void deletar(Profissional profissional) {
+        repository.delete(profissional);
     }
 
 }

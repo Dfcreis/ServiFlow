@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -31,6 +32,12 @@ public class ProfissionalController {
         return ResponseEntity.status(HttpStatus.OK).body(encontrado);
     }
 
+    @GetMapping
+    public ResponseEntity<List<Profissional>> buscarTodos() {
+        List<Profissional> lista = services.buscarTodos();
+        return ResponseEntity.status(HttpStatus.OK).body(lista);
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizar(@PathVariable("id") String id,
                                           @RequestBody Profissional profissional) {
@@ -41,5 +48,12 @@ public class ProfissionalController {
 
         return ResponseEntity.noContent().build();
 
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletar(@PathVariable("id") String id) {
+        Profissional profissionalEncontrado = services.buscarPorId(UUID.fromString(id));
+        services.deletar(profissionalEncontrado);
+        return ResponseEntity.noContent().build();
     }
 }
