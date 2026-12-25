@@ -26,7 +26,7 @@ public class Profissional {
     private String telefone;
     @Column(name= "email",  length = 255)
     private String email;
-    @Column(name= "ativo", nullable = false)
-    private Boolean ativo;
+    @Column(name= "trabalhando", nullable = false)
+    private Boolean trabalhando;
 
 }
