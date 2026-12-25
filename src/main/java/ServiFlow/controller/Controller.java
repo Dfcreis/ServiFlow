@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
+
 @RestController
 @RequestMapping("/Cliente")
 @AllArgsConstructor
@@ -36,6 +37,16 @@ public class Controller {
 
         List<Cliente> clientes = service.buscarTodosOrdernadamente();
         return ResponseEntity.status(HttpStatus.OK).body(clientes);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> atualizar (@PathVariable("id") String id,
+                                           @RequestBody Cliente novosDados) {
+
+        Cliente encontrado = service.buscarPorId(UUID.fromString(id));
+        service.atualizar(encontrado.getId(), novosDados);
+
+        return ResponseEntity.status(HttpStatus.ACCEPTED).build();
     }
 
 

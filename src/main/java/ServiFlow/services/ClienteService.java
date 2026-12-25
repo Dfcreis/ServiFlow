@@ -26,5 +26,17 @@ public class ClienteService {
         return repository.findAllByOrderByNomeAsc();
     }
 
+    public void atualizar(UUID id, Cliente novosDados) {
+
+       Cliente clienteEncontrado = repository.findById(id)
+               .orElseThrow(() -> new RuntimeException("cliente nao encontrado"));
+
+       clienteEncontrado.setNome(novosDados.getNome());
+       clienteEncontrado.setEmail(novosDados.getEmail());
+       clienteEncontrado.setTelefone(novosDados.getTelefone());
+
+       repository.save(clienteEncontrado);
+    }
+
 
 }
